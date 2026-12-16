@@ -4,31 +4,21 @@
 [![Windows x64](https://github.com/Beonyst/RawQuick/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Beonyst/RawQuick/actions/workflows/windows.yml)
 [![License](https://img.shields.io/github/license/Beonyst/RawQuick)](LICENSE)
 
-**Русский** · [English](README.en.md)
+<a id="russian"></a>
+
+**Русский** · [English](#english)
 
 ## Описание
 
 RawQuick копирует самое крупное доступное JPEG-превью камеры без проявки RAW и перекодирования. Исходный файл открывается только для чтения. Разрешение результата зависит от настроек камеры.
 
-## Использование
+## Установка через мастер
 
-1. [Скачайте установщик](https://github.com/Beonyst/RawQuick/releases/latest/download/RawQuick-Setup-x64.exe) и сравните результат команды ниже с SHA‑256 в [релизе](https://github.com/Beonyst/RawQuick/releases/latest). Для установки нужны Windows 11 x64 (сборка 22000 или новее) и права администратора.
-2. Установите расширение по инструкции ниже. Выделите в Проводнике один или несколько файлов CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2 или PEF. При смешанном выделении с другими типами команда скрыта.
-3. Нажмите правую кнопку мыши и выберите **Извлечь JPEG из RAW**. Для записи нужна доступная на запись папка исходника.
+[Скачайте установщик](https://github.com/Beonyst/RawQuick/releases/latest/download/RawQuick-Setup-x64.exe) и сравните результат команды ниже с SHA‑256 в [релизе](https://github.com/Beonyst/RawQuick/releases/latest). Для установки нужны Windows 11 x64 (сборка 22000 или новее) и права администратора.
 
 ```powershell
 Get-FileHash .\RawQuick-Setup-x64.exe -Algorithm SHA256
 ```
-
-```text
-DSC_0421.NEF  →  DSC_0421_extracted.jpg
-              →  DSC_0421_extracted_1.jpg  (повторный вызов)
-```
-
-
-Команда «Извлечь JPEG из RAW» сохраняет рядом с исходником `имя_extracted.jpg`. При совпадении имени добавляется номер, начиная с `_1`. При ошибках появляется одно окно с количеством пропусков и первыми восемью именами. Успешная обработка проходит без диалогов.
-
-## Установка через мастер
 
 Запустите RawQuick-Setup-x64.exe из учётной записи администратора, с которой вы работаете в Проводнике. Подтвердите запрос Windows, прочитайте [политику конфиденциальности](installer/Privacy.txt), примите условия и выберите пустую локальную папку. Рекомендуется оставить Program Files. Нажмите «Установить». Подключение к интернету и ввод команд не требуются.
 
@@ -36,7 +26,17 @@ DSC_0421.NEF  →  DSC_0421_extracted.jpg
 
 Удаление выполняется из той же учётной записи через «Параметры → Приложения → Установленные приложения → RawQuick». Перед установкой другой сборки удалите предыдущую. Если раньше вы использовали установку через setup.ps1, удалите её скриптом той сборки.
 
-Мастер собирается в конце build.cmd. Для отдельной пересборки из уже подписанного dist выполните `powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer\pack.ps1`. Скрипт получает компилятор Inno Setup 6.7.3 из NuGet с проверкой SHA-256 и подписи. Тест installer/smoke.ps1 проверяет файловую часть в отдельной сборке с имитацией системной регистрации.
+## Использование
+
+1. Выделите в Проводнике один или несколько файлов CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2 или PEF. При смешанном выделении с другими типами команда скрыта.
+2. Нажмите правую кнопку мыши и выберите **Извлечь JPEG из RAW**. Убедитесь, что у вас есть права на запись в папку с исходником.
+
+```text
+DSC_0421.NEF  →  DSC_0421_extracted.jpg
+              →  DSC_0421_extracted_1.jpg  (повторный вызов)
+```
+
+Команда «Извлечь JPEG из RAW» сохраняет рядом с исходником `имя_extracted.jpg`. При совпадении имени добавляется номер, начиная с `_1`. При ошибках появляется одно окно с количеством пропусков и первыми восемью именами. Успешная обработка проходит без диалогов.
 
 ## Альтернативная установка из архива без мастера
 
@@ -63,14 +63,20 @@ Get-AppxPackage RawQuick.Extract
 
 ## Структура проекта
 
-```text
-Проводник Windows 11
-  └─ sparse MSIX → windows.fileExplorerContextMenus → windows.comServer
-       └─ COM surrogate → RawCommand.dll (STA, IExplorerCommand)
-            ├─ GetState / GetTitle → IShellItemArray, расширения и атрибуты
-            └─ Invoke → UTF-16 в общей памяти → CreateProcessW → возврат
-                 └─ RawWorker.exe → до 4 потоков на вызов
-                      └─ read-only mapping → LibRaw → маркеры JPEG → CREATE_NEW
+```mermaid
+flowchart TD
+    A["Проводник Windows 11"] --> B["Современное контекстное меню"]
+    B --> C["Sparse MSIX"]
+    C --> D["RawCommand.dll<br/>IExplorerCommand"]
+    D --> E["GetState / GetTitle<br/>Фильтрация RAW"]
+    D --> F["Invoke<br/>Передача выбранных путей"]
+    F --> G["RawWorker.exe"]
+    F --> H["Возврат управления Проводнику"]
+    G --> I["До 4 параллельных потоков"]
+    I --> J["LibRaw 0.22.3"]
+    J --> K["Поиск наибольшего JPEG"]
+    K --> L["Сохранение _extracted.jpg"]
+    classDef default fill:#00294b,stroke:#36536a,color:#9ed2ff,rx:16,ry:16
 ```
 
 - [src/command.cpp](src/command.cpp) содержит фабрику COM, подсчёт ссылок, проверку всего выделения и запуск. Пути передаются через наследуемый дескриптор с ограниченным списком наследования. В DLL нет зависимости от LibRaw. Получение путей и запуск процесса остаются синхронными.
@@ -92,6 +98,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\installer\smoke.ps1
 python -m pip install Pillow
 python tests/bench.py D:\RAW_samples
 ```
+
+Мастер собирается в конце build.cmd. Для отдельной пересборки из уже подписанного dist выполните `powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer\pack.ps1`. Скрипт получает компилятор Inno Setup 6.7.3 из NuGet с проверкой SHA-256 и подписи. Тест installer/smoke.ps1 проверяет файловую часть в отдельной сборке с имитацией системной регистрации.
 
 Тесту нужны реальные файлы с доступными JPEG, с разными базовыми именами. Работает на временных копиях. Тестовый EXE загружает DLL напрямую, создаёт IShellItemArray через SHCreateShellItemArrayFromIDLists, проверяет фильтрацию и освобождение COM, вызывает Invoke, затем опрашивает выход до успешного открытия с эксклюзивным доступом. Python декодирует результат только для проверки, сверяет байты с RAW и SHA-256 исходников. Также проверяются испорченный файл, повторяющиеся имена и смешанное выделение.
 
@@ -125,3 +133,120 @@ Windows 11 x64 26100, Intel Core i7-1260P, локальные временные
 ## Лицензия
 
 Код RawQuick распространяется по [MIT](LICENSE) «как есть», без гарантий. У LibRaw и компонентов Microsoft собственные лицензии. [Участие в проекте](CONTRIBUTING.md) · [Правила общения](CODE_OF_CONDUCT.md) · [Сообщить об уязвимости](SECURITY.md).
+
+---
+
+<a id="english"></a>
+
+[Русский](#russian) · **English**
+
+# RawQuick for Windows 11 x64
+
+## Description
+
+RawQuick adds **Извлечь JPEG из RAW** (Extract JPEG from RAW) to File Explorer. It copies the largest supported JPEG preview found by LibRaw, byte for byte. Camera settings determine the preview resolution. Processing takes place locally.
+
+## Install with the wizard
+
+1. On Windows 11 x64 (build 22000 or newer), [download RawQuick-Setup-x64.exe](https://github.com/Beonyst/RawQuick/releases/latest/download/RawQuick-Setup-x64.exe). Compare `Get-FileHash .\RawQuick-Setup-x64.exe -Algorithm SHA256` with the [release notes](https://github.com/Beonyst/RawQuick/releases/latest).
+2. The wizard is in Russian and the EXE has no trusted publisher signature. Only run a build you trust. Use the same administrator account you use in Explorer. Read the [privacy notice](installer/Privacy.txt), confirm and select an empty local folder under Program Files.
+3. Registration is per user. The wizard adds the build’s self-signed certificate to the machine-wide TrustedPeople store. The sparse MSIX signature covers the package only. Keep the external executables and DLLs in a protected directory. If necessary, save your work, sign out and back in.
+4. To remove the wizard installation, use Settings → Apps → Installed apps → RawQuick. Uninstall before upgrading.
+
+## Usage
+
+Select one or more CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2 or PEF files. Right-click and choose **Извлечь JPEG из RAW**. Mixing other file types hides the command. The source folder must be writable.
+
+```text
+DSC_0421.NEF  →  DSC_0421_extracted.jpg
+              →  DSC_0421_extracted_1.jpg  (second run)
+```
+
+Successful runs are silent. A single dialog lists the number of skipped files and up to eight names. For command-line use, run `.\dist\RawWorker.exe "D:\Photos\DSC_0421.NEF"`. Exit codes are 0 for success, 1 for skipped files and 2 for invalid arguments or general failure.
+
+## ZIP installation
+
+Extract the complete RawQuick-x64.zip to a permanent local directory writable only by you and administrators. Keep the files together. Open elevated 64-bit Windows PowerShell 5.1 in that directory. Use the generated script from the ZIP or dist directory. The source root contains a template. Do not double-click the MSIX.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 Install
+Get-AppxPackage RawQuick.Extract | Select-Object Name,Version,Status
+```
+
+To unregister the package and remove its certificate, use the same account and the same build before deleting or replacing files.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 Uninstall
+```
+
+## Project structure
+
+```mermaid
+flowchart TD
+    A["Windows 11 File Explorer"] --> B["Modern context menu"]
+    B --> C["Sparse MSIX"]
+    C --> D["RawCommand.dll<br/>IExplorerCommand"]
+    D --> E["GetState / GetTitle<br/>Filter RAW files"]
+    D --> F["Invoke<br/>Pass selected paths"]
+    F --> G["RawWorker.exe"]
+    F --> H["Return control to File Explorer"]
+    G --> I["Up to 4 parallel threads"]
+    I --> J["LibRaw 0.22.3"]
+    J --> K["Find the largest JPEG"]
+    K --> L["Save _extracted.jpg"]
+    classDef default fill:#00294b,stroke:#36536a,color:#9ed2ff,rx:16,ry:16
+```
+
+- [package/AppxManifest.xml](package/AppxManifest.xml) maps nine extensions to one COM class. [src/worker.manifest](src/worker.manifest) declares the matching worker identity.
+- [src/command.cpp](src/command.cpp) implements IExplorerCommand in RawCommand.dll. It checks the selection using [src/common.h](src/common.h) and passes paths to a separate process through shared memory.
+- [src/worker.cpp](src/worker.cpp) maps each RAW read-only and uses LibRaw to locate previews. It ranks valid candidates by pixel area, breaking ties by byte length. Up to four threads run per invocation.
+- [build.cmd](build.cmd) calls prepare.ps1 for dependencies and icons, sign.ps1 for a fresh local certificate and generated setup script, then [installer/pack.ps1](installer/pack.ps1) for Inno Setup. The signing key is discarded after signing.
+- [tests/](tests) contains the COM test client, Python checks and an [earlier benchmark](tests/benchmark.txt). The measurements exclude Explorer UI time.
+
+## Limitations
+
+Only contiguous 8-bit SOF0–SOF2 JPEGs detected in files up to 2,147,483,647 bytes are supported. HEIF, JPEG XL, bitmap and fragmented previews are skipped. Structural checks cannot guarantee correct decoding. A LibRaw crash can interrupt a batch. No orientation correction or EXIF insertion is performed. Existing metadata inside the JPEG is preserved.
+
+## Build
+
+Install Visual Studio 2022 with MSVC v143 x64, Windows 11 SDK (MakeAppx and SignTool), Windows PowerShell 5.1 and curl.exe. Allow downloads from libraw.org and api.nuget.org. Both dependency archives are checked against pinned SHA-256 values. Run from the repository root in PowerShell.
+
+```powershell
+.\build.cmd
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\installer\smoke.ps1
+python -m pip install Pillow
+python tests/bench.py D:\RAW_samples
+```
+
+The build produces RawQuick-Setup-x64.exe and the complete dist directory. Intermediate files go to build. To rebuild just the wizard from a signed dist directory, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer\pack.ps1`. The script checks the Inno Setup 6.7.3 archive hash and compiler signature. The smoke test simulates system registration. The Python test requires real RAWs with distinct base names and embedded JPEGs. It checks temporary copies, decoded previews, original hashes, repeated names and mixed selections. Photos are excluded from the repository. Test actual Explorer integration separately on Windows 11.
+
+## Benchmarks
+
+Windows 11 x64 build 26100, Intel Core i7-1260P, local temporary copies and a warm cache. Each case ran five times in a fresh worker process. Times cover Invoke through JPEG file closure, including process startup and polling with Sleep(1). Explorer UI, physical disk flushes, cold starts and comparisons with IJFR are outside the measurement.
+
+| Sample | MB | JPEG | Mean, ms | Max, ms |
+|---|---:|---:|---:|---:|
+| Canon EOS R CR3 | 27.52 | 6720×4480 | 43.65 | 45.78 |
+| Canon 5D Mark II CR2 | 26.37 | 5616×3744 | 43.81 | 45.64 |
+| Fuji F600XR RAF | 25.44 | 2048×1536 | 42.47 | 49.23 |
+| Sony A77V ARW | 24.87 | 1616×1080 | 44.70 | 46.97 |
+| Sony A99V ARW | 24.87 | 1920×1080 | 43.24 | 44.52 |
+| Nikon iss030e122639 NEF | 10.66 | 4256×2832 | 41.91 | 45.16 |
+| Nikon iss042e297200 NEF | 17.20 | 4928×3280 | 43.31 | 46.19 |
+| Olympus E5 ORF | 12.84 | 3200×2400 | 44.52 | 50.78 |
+| Panasonic FZ38 RW2 | 14.52 | 1920×1440 | 43.74 | 50.40 |
+| Pentax K-R DNG | 14.42 | 4288×2848 | 46.24 | 47.74 |
+| Pentax KX PEF | 10.46 | 4288×2848 | 43.66 | 49.59 |
+| All 11 in one batch | 209.17 | 11 files | 53.17 | 56.59 |
+
+The [test log](tests/benchmark.txt) also records Invoke time. An independent JPEG header scan with Pillow confirmed the highest resolution for all 11 samples. A NEF copy with its JPEG signatures zeroed was skipped with exit code 1. Installation, removal, menu visibility and Explorer stability still require testing with administrator privileges on a clean Windows 11 system.
+
+Sample sources — [rawpy](https://github.com/letmaik/rawpy/tree/main/test), [RAWSamples](https://www.rawsamples.ch/), [PhotoPrism CR3](https://dl.photoprism.app/samples/Formats/Raw/CR3/). Photos are excluded from the distribution.
+
+Microsoft documentation — [IExplorerCommand and the modern context menu](https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/integrate-packaged-app-with-file-explorer), [package with an external location](https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/grant-identity-to-nonpackaged-apps).
+
+## License
+
+RawQuick is provided as is under [MIT](LICENSE). [LibRaw 0.22.3](https://www.libraw.org/data/LibRaw-0.22.3-Win64.zip) is dynamically linked under LGPL 2.1. The distribution includes LICENSE.LGPL, COPYRIGHT and Microsoft VC++ runtime libraries under their respective terms.
+
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Private vulnerability reports](SECURITY.md)
