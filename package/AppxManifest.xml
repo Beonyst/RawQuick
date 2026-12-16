@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+ xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+ xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+ xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+ xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+ xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+ xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+ IgnorableNamespaces="uap uap10 desktop4 desktop5 com rescap">
+ <Identity Name="RawQuick.Extract" Publisher="CN=RawQuick Local" Version="1.0.0.0" ProcessorArchitecture="x64"/>
+ <Properties>
+  <DisplayName>RawQuick</DisplayName>
+  <PublisherDisplayName>RawQuick</PublisherDisplayName>
+  <Logo>Logo.png</Logo>
+  <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+ </Properties>
+ <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
+ <Resources><Resource Language="ru-ru"/></Resources>
+ <Applications>
+  <Application Id="RawQuick" Executable="RawWorker.exe" uap10:RuntimeBehavior="win32App" uap10:TrustLevel="mediumIL">
+   <uap:VisualElements AppListEntry="none" DisplayName="RawQuick" Description="Извлечь JPEG из RAW"
+    BackgroundColor="transparent" Square150x150Logo="Logo.png" Square44x44Logo="Small.png"/>
+   <Extensions>
+    <com:Extension Category="windows.comServer">
+     <com:ComServer><com:SurrogateServer DisplayName="RawQuick">
+      <com:Class Id="36f53a2b-5228-4ea2-b738-ce568c34992a" Path="RawCommand.dll" ThreadingModel="STA"/>
+     </com:SurrogateServer></com:ComServer>
+    </com:Extension>
+    <desktop4:Extension Category="windows.fileExplorerContextMenus">
+     <desktop4:FileExplorerContextMenus>
+      <desktop5:ItemType Type=".cr2"><desktop5:Verb Id="Extractcr2" Clsid="36f53a2b-5228-4ea2-b738-ce568c34992a"/></desktop5:ItemType>
+      <desktop5:ItemType Type=".cr3"><desktop5:Verb Id="Extractcr3" Clsid="36f53a2b-5228-4ea2-b738-ce568c34992a"/></desktop5:ItemType>
+      <desktop5:ItemType Type=".nef"><desktop5:Verb Id="Extractnef" Clsid="36f53a2b-5228-4ea2-b738-ce568c34992a"/></desktop5:ItemType>
+      <desktop5:ItemType Type=".arw"><desktop5:Verb Id="Extractarw" Clsid="36f53a2b-5228-4ea2-b738-ce568c34992a"/></desktop5:ItemType>
+      <desktop5:ItemType Type=".dng"><desktop5:Verb Id="Extractdng" Clsid="36f53a2b-5228-4ea2-b738-ce568c34992a"/></desktop5:ItemType>
+      <desktop5:ItemType Type=".orf"><desktop5:Verb Id="Extractorf" Clsid="36f53a2b-5228-4ea2-b738-ce568c34992a"/></desktop5:ItemType>
+      <desktop5:ItemType Type=".raf"><desktop5:Verb Id="Extractraf" Clsid="36f53a2b-5228-4ea2-b738-ce568c34992a"/></desktop5:ItemType>
+      <desktop5:ItemType Type=".rw2"><desktop5:Verb Id="Extractrw2" Clsid="36f53a2b-5228-4ea2-b738-ce568c34992a"/></desktop5:ItemType>
+      <desktop5:ItemType Type=".pef"><desktop5:Verb Id="Extractpef" Clsid="36f53a2b-5228-4ea2-b738-ce568c34992a"/></desktop5:ItemType>
+     </desktop4:FileExplorerContextMenus>
+    </desktop4:Extension>
+   </Extensions>
+  </Application>
+ </Applications>
+ <Capabilities><rescap:Capability Name="runFullTrust"/></Capabilities>
+</Package>

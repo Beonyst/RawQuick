@@ -1,0 +1,13 @@
+/build/
+/dist/
+/release/
+/RawQuick-Setup-x64.exe
+*.zip
+*.obj
+*.pfx
+*.p12
+*.key
+*.cer
+*.msix
+.vs/
+__pycache__/
