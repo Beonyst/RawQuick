@@ -12,6 +12,8 @@
 
 RawQuick копирует самое крупное доступное JPEG-превью камеры без проявки RAW и перекодирования. Исходный файл открывается только для чтения. Разрешение результата зависит от настроек камеры.
 
+По сути это «instant JPEG from RAW» для windows 11.
+
 ## Установка через мастер
 
 [Скачайте установщик](https://github.com/Beonyst/RawQuick/releases/latest/download/RawQuick-Setup-x64.exe) и сравните результат команды ниже с SHA‑256 в [релизе](https://github.com/Beonyst/RawQuick/releases/latest). Для установки нужны Windows 11 x64 (сборка 22000 или новее) и права администратора.
@@ -145,6 +147,8 @@ Windows 11 x64 26100, Intel Core i7-1260P, локальные временные
 ## Description
 
 RawQuick adds **Извлечь JPEG из RAW** (Extract JPEG from RAW) to File Explorer. It copies the largest supported JPEG preview found by LibRaw, byte for byte. Camera settings determine the preview resolution. Processing takes place locally.
+
+Essentially, this is "instant JPEG from RAW" for Windows 11.
 
 ## Install with the wizard
 
