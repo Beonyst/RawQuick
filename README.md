@@ -28,6 +28,8 @@ Get-FileHash .\RawQuick-Setup-x64.exe -Algorithm SHA256
 
 Удаление выполняется из той же учётной записи через «Параметры → Приложения → Установленные приложения → RawQuick». Перед установкой другой сборки удалите предыдущую. Если раньше вы использовали установку через setup.ps1, удалите её скриптом той сборки.
 
+В версии 1.0.1 мастер сохраняет журнал каждого запуска в `%LOCALAPPDATA%\RawQuick\Logs`. При ошибке регистрации он показывает путь к файлу. В журнале есть этап сбоя, код Windows при его наличии, события AppX и результат отката. Отдельный технический журнал Inno Setup находится в `%TEMP%`. Перед отправкой проверьте пути и идентификаторы пользователя. После неудачной установки 1.0.0 проверьте «Установленные приложения». Если там есть RawQuick, удалите его перед повторной попыткой.
+
 ## Использование
 
 1. Выделите в Проводнике один или несколько файлов CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2 или PEF. При смешанном выделении с другими типами команда скрыта.
@@ -156,6 +158,8 @@ Essentially, this is "instant JPEG from RAW" for Windows 11.
 2. The wizard is in Russian and the EXE has no trusted publisher signature. Only run a build you trust. Use the same administrator account you use in Explorer. Read the [privacy notice](installer/Privacy.txt), confirm and select an empty local folder under Program Files.
 3. Registration is per user. The wizard adds the build’s self-signed certificate to the machine-wide TrustedPeople store. The sparse MSIX signature covers the package only. Keep the external executables and DLLs in a protected directory. If necessary, save your work, sign out and back in.
 4. To remove the wizard installation, use Settings → Apps → Installed apps → RawQuick. Uninstall before upgrading.
+
+Starting with 1.0.1, the wizard saves diagnostics in `%LOCALAPPDATA%\RawQuick\Logs`. The failure screen gives the log path. Logs include the failing step, Windows error codes when available, AppX events and rollback results. Inno Setup saves its own log in `%TEMP%`. Review paths and user identifiers before sharing. After a failed 1.0.0 installation, check Installed apps and uninstall RawQuick if listed before retrying.
 
 ## Usage
 

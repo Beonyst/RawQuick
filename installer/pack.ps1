@@ -12,8 +12,8 @@ $cert=[Security.Cryptography.X509Certificates.X509Certificate2]::new("$pwd\dist\
 if((Get-AuthenticodeSignature dist/RawQuick.msix).SignerCertificate.Thumbprint -ne $cert.Thumbprint){throw 'Wrong signing certificate'}
 $script=(Get-Content installer/register.ps1 -Raw -Encoding UTF8).Replace('@THUMB@',$cert.Thumbprint).Replace('@CER@',(Get-FileHash dist/RawQuick.cer).Hash).Replace('@MSIX@',(Get-FileHash dist/RawQuick.msix).Hash)
 [void][scriptblock]::Create($script)
-$parts=($script -split '\r?\n' | ForEach-Object {"  '"+$_.Replace("'","''")+"'"}) -join " + #13#10 +`r`n"
-[IO.File]::WriteAllText("$pwd\build\registration.iss",("const Registration =`r`n"+$parts+";"),[Text.UTF8Encoding]::new($true))
+[IO.File]::WriteAllText("$pwd\build\registration.ps1",$script,[Text.UTF8Encoding]::new($true))
+& "$PSScriptRoot\embed.ps1" build/registration.ps1 build/registration.iss
 foreach($file in 'Privacy.txt','RawQuick.iss'){
     [IO.File]::WriteAllText("$pwd\build\$file",(Get-Content "installer/$file" -Encoding UTF8 -Raw),[Text.UTF8Encoding]::new($true))
 }
