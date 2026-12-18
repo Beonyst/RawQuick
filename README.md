@@ -136,7 +136,7 @@ Windows 11 x64 26100, Intel Core i7-1260P, локальные временные
 
 ## Лицензия
 
-Код RawQuick распространяется по [MIT](LICENSE) «как есть», без гарантий. У LibRaw и компонентов Microsoft собственные лицензии. [Участие в проекте](CONTRIBUTING.md) · [Правила общения](CODE_OF_CONDUCT.md) · [Сообщить об уязвимости](SECURITY.md).
+Код RawQuick распространяется по [MIT](LICENSE.ru.md) «как есть», без гарантий. У LibRaw и компонентов Microsoft собственные лицензии. [Участие в проекте](CONTRIBUTING.md) · [Правила общения](CODE_OF_CONDUCT.md) · [Сообщить об уязвимости](SECURITY.md).
 
 ---
 
