@@ -21,7 +21,7 @@ jobs:
       - name: Check shell filter and worker error handling
         shell: pwsh
         run: |
-          .\build\invoke.exe (Resolve-Path LICENSE).Path
+          .\build\invoke.exe (Resolve-Path dist\LICENSE).Path
           if ($LASTEXITCODE -ne 0) { throw 'Unexpected shell state' }
           Set-Content build/broken.nef broken
           .\dist\RawWorker.exe build/broken.nef

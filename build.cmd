@@ -13,7 +13,7 @@ set "CC=cl /nologo /W4 /O2 /EHsc /std:c++20 /utf-8 /DWIN32_LEAN_AND_MEAN /DUNICO
 %CC% /external:I%RAW% /external:W0 src\worker.cpp /Fe:dist\RawWorker.exe /link /guard:cf /manifest:embed /manifestinput:src\worker.manifest %RAW%\lib\libraw.lib user32.lib shlwapi.lib || exit /b 1
 copy /y %RAW%\bin\libraw.dll dist\ >nul
 copy /y %RAW%\LICENSE.LGPL dist\ >nul || exit /b 1
-copy /y LICENSE dist\ >nul || exit /b 1
+copy /y LICENSE.md dist\LICENSE >nul || exit /b 1
 for /d %%d in ("%VCToolsRedistDir%x64\Microsoft.VC*.CRT") do set "CRT=%%d"
 for %%f in (msvcp140 vcruntime140 vcruntime140_1) do copy /y "%CRT%\%%f.dll" dist\ >nul || exit /b 1
 %CC% tests\invoke.cpp /Fe:build\invoke.exe /link ole32.lib shell32.lib shlwapi.lib uuid.lib || exit /b 1
