@@ -1,9 +1,9 @@
 [Setup]
 AppId=RawQuick.Extract
 AppName=RawQuick
-AppVersion=1.0.1
+AppVersion=1.0.2
 AppPublisher=RawQuick
-VersionInfoVersion=1.0.1.0
+VersionInfoVersion=1.0.2.0
 SetupLogging=yes
 UninstallLogging=yes
 VersionInfoDescription=RawQuick — извлечение JPEG из RAW
@@ -79,8 +79,8 @@ begin
   if DiagnosticLog = '' then begin
     Dir := ExpandConstant('{localappdata}\RawQuick\Logs');
     if not ForceDirectories(Dir) then Dir := ExpandConstant('{%TEMP}');
-    DiagnosticLog := Dir + '\RawQuick-1.0.1-' + GetDateTimeString('yyyymmdd-hhnnss-zzz', '-', '-') + '.log';
-    if not SaveStringToFile(DiagnosticLog, UTF8Encode(#$FEFF + 'RawQuick 1.0.1' + #13#10), False) then
+    DiagnosticLog := Dir + '\RawQuick-1.0.2-' + GetDateTimeString('yyyymmdd-hhnnss-zzz', '-', '-') + '.log';
+    if not SaveStringToFile(DiagnosticLog, UTF8Encode(#$FEFF + 'RawQuick 1.0.2' + #13#10), False) then
       DiagnosticLog := ExpandConstant('{log}');
   end;
   if DiagnosticLog <> ExpandConstant('{log}') then

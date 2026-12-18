@@ -15,7 +15,7 @@ function Import-Certificate {param($FilePath,$CertStoreLocation) Trace-Line 'TES
 function Get-AppxPackage {
     param($Name)
     if($script:mockRegistered){
-        [pscustomobject]@{Publisher='CN=RawQuick Local';Version=[version]'1.0.1.0';Status='Ok';PackageFullName='TEST'}
+        [pscustomobject]@{Publisher='CN=RawQuick Local';Version=[version]'1.0.2.0';Status='Ok';PackageFullName='TEST'}
     }
 }
 function Add-AppxPackage {

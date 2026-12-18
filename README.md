@@ -85,7 +85,7 @@ flowchart TD
 
 - [src/command.cpp](src/command.cpp) содержит фабрику COM, подсчёт ссылок, проверку всего выделения и запуск. Пути передаются через наследуемый дескриптор с ограниченным списком наследования. В DLL нет зависимости от LibRaw. Получение путей и запуск процесса остаются синхронными.
 - [src/common.h](src/common.h) хранит CLSID и фильтр типов. [package/AppxManifest.xml](package/AppxManifest.xml) связывает девять расширений с одним CLSID. [src/worker.manifest](src/worker.manifest) задаёт ту же идентичность EXE.
-- [src/worker.cpp](src/worker.cpp) открывает RAW через LibRaw 0.22.3 open_buffer и использует смещения из thumbs_list и основного превью. Для каждого непрерывного JPEG проверяет SOI, SOF, SOS и EOI, выбирает максимальную площадь, при равенстве — длину. Исходные байты от SOI до EOI записываются без вставки EXIF, поворота, демозаики или перекодирования. Если камера не сохранила ориентацию внутри JPEG, просмотрщик может показать снимок боком.
+- [src/worker.cpp](src/worker.cpp) открывает RAW через LibRaw 0.22.3 open_buffer и использует смещения из thumbs_list и основного превью. Для каждого непрерывного JPEG проверяет SOI, SOF, SOS и EOI, выбирает максимальную площадь, при равенстве — длину. С версии 1.0.2 [orientation.h](src/orientation.h) переносит поворот и отражение из RAW в тег EXIF Orientation. Если у JPEG уже есть свой поворот или отражение, он сохраняется. Для вертикального превью с горизонтального сенсора повторный поворот на 90° пропускается. Сжатые данные изображения остаются неизменными. Просмотрщик должен учитывать EXIF. Если блок EXIF повреждён или для нового тега не хватает места, сохраняется исходное превью.
 - [build.cmd](build.cmd), prepare.ps1 и sign.ps1 собирают и подписывают дистрибутив. Тесты находятся в tests. При запуске без Проводника используйте `dist\RawWorker.exe "D:\Фото\кадр.CR3"`. Код 0 означает успех, 1 — есть пропуски, 2 — неверный вызов или общая ошибка.
 
 ## Ограничения
@@ -105,7 +105,7 @@ python tests/bench.py D:\RAW_samples
 
 Мастер собирается в конце build.cmd. Для отдельной пересборки из уже подписанного dist выполните `powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer\pack.ps1`. Скрипт получает компилятор Inno Setup 6.7.3 из NuGet с проверкой SHA-256 и подписи. Тест installer/smoke.ps1 проверяет файловую часть в отдельной сборке с имитацией системной регистрации.
 
-Тесту нужны реальные файлы с доступными JPEG, с разными базовыми именами. Работает на временных копиях. Тестовый EXE загружает DLL напрямую, создаёт IShellItemArray через SHCreateShellItemArrayFromIDLists, проверяет фильтрацию и освобождение COM, вызывает Invoke, затем опрашивает выход до успешного открытия с эксклюзивным доступом. Python декодирует результат только для проверки, сверяет байты с RAW и SHA-256 исходников. Также проверяются испорченный файл, повторяющиеся имена и смешанное выделение.
+Тесту нужны реальные файлы с доступными JPEG, с разными базовыми именами. Работает на временных копиях. Тестовый EXE загружает DLL напрямую, создаёт IShellItemArray через SHCreateShellItemArrayFromIDLists, проверяет фильтрацию и освобождение COM, вызывает Invoke, затем опрашивает выход до успешного открытия с эксклюзивным доступом. Python декодирует результат только для проверки, сверяет сжатые данные JPEG с RAW и SHA-256 исходников. Также проверяются испорченный файл, повторяющиеся имена и смешанное выделение.
 
 Внешняя зависимость — [LibRaw 0.22.3, архив с исходниками и DLL для MSVC x64](https://www.libraw.org/data/LibRaw-0.22.3-Win64.zip), LGPL 2.1, COPYRIGHT и LICENSE.LGPL в дистрибутиве. SHA-256 закреплён в prepare.ps1. Локально поставляются три компонента VC++ Runtime x64 для LibRaw. Параметр MakeAppx /nv применяется из-за внешнего расположения файлов.
 
@@ -148,7 +148,7 @@ Windows 11 x64 26100, Intel Core i7-1260P, локальные временные
 
 ## Description
 
-RawQuick adds **Извлечь JPEG из RAW** (Extract JPEG from RAW) to File Explorer. It copies the largest supported JPEG preview found by LibRaw, byte for byte. Camera settings determine the preview resolution. Processing takes place locally.
+RawQuick adds **Извлечь JPEG из RAW** (Extract JPEG from RAW) to File Explorer. It copies the largest supported JPEG preview found by LibRaw without re-encoding the compressed image. Camera settings determine the preview resolution. Processing takes place locally.
 
 Essentially, this is "instant JPEG from RAW" for Windows 11.
 
@@ -213,7 +213,7 @@ flowchart TD
 
 ## Limitations
 
-Only contiguous 8-bit SOF0–SOF2 JPEGs detected in files up to 2,147,483,647 bytes are supported. HEIF, JPEG XL, bitmap and fragmented previews are skipped. Structural checks cannot guarantee correct decoding. A LibRaw crash can interrupt a batch. No orientation correction or EXIF insertion is performed. Existing metadata inside the JPEG is preserved.
+Only contiguous 8-bit SOF0–SOF2 JPEGs detected in files up to 2,147,483,647 bytes are supported. HEIF, JPEG XL, bitmap and fragmented previews are skipped. Structural checks cannot guarantee correct decoding. A LibRaw crash can interrupt a batch. Since 1.0.2, RawQuick transfers rotation and mirroring from the RAW to EXIF Orientation when needed. Existing non-neutral preview orientation takes precedence. Already portrait-shaped previews from landscape sensors skip a second quarter turn. Malformed or full EXIF blocks may prevent insertion. Use a viewer that honors EXIF orientation.
 
 ## Build
 

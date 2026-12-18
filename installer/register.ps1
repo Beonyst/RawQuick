@@ -68,7 +68,7 @@ function Test-DeploymentSupport {
 function Remove-OwnedPackage {
     $p=Get-RawQuickPackage
     if($p){
-        if($p.Version.ToString() -ne '1.0.1.0'){throw "Другая версия пакета: $($p.PackageFullName)"}
+        if($p.Version.ToString() -ne '1.0.2.0'){throw "Другая версия пакета: $($p.PackageFullName)"}
         Trace-Line "Remove-AppxPackage $($p.PackageFullName)"
         Remove-AppxPackage -Package $p.PackageFullName -ErrorAction Stop
         if(Get-RawQuickPackage){throw 'Windows не сняла регистрацию пакета.'}
@@ -93,7 +93,7 @@ function Undo-Registration {
     }
 }
 try {
-    Trace-Line "RawQuick 1.0.1 OS=$([Environment]::OSVersion.Version) PS=$($PSVersionTable.PSVersion) x64=$([Environment]::Is64BitProcess) folder=$folder"
+    Trace-Line "RawQuick 1.0.2 OS=$([Environment]::OSVersion.Version) PS=$($PSVersionTable.PSVersion) x64=$([Environment]::Is64BitProcess) folder=$folder"
     if($action -notin 'Check','Install','Uninstall','CheckOwner'){throw 'Invalid action'}
     if($action -in 'Check','Install'){Test-DeploymentSupport}
     Step 'Проверка существующей регистрации'
@@ -159,8 +159,8 @@ try {
         Step 'Проверка установленного пакета'
         $installed=Get-RawQuickPackage
         Trace-Line "$($installed.PackageFullName) status=$($installed.Status)"
-        if(!$installed -or $installed.Status -ne 'Ok' -or $installed.Version.ToString() -ne '1.0.1.0'){
-            throw 'Windows не подтвердила регистрацию RawQuick 1.0.1.'
+        if(!$installed -or $installed.Status -ne 'Ok' -or $installed.Version.ToString() -ne '1.0.2.0'){
+            throw 'Windows не подтвердила регистрацию RawQuick 1.0.2.'
         }
     }
     Trace-Line 'OK'

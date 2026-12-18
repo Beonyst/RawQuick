@@ -1,4 +1,5 @@
 #include "common.h"
+#include "orientation.h"
 #include <libraw/libraw.h>
 #include <thread>
 #include <atomic>
@@ -6,7 +7,13 @@
 #include <filesystem>
 namespace fs=std::filesystem;
 using Bytes=const unsigned char*;
-struct Preview { Bytes data{}; DWORD size{}; unsigned long long pixels{}; };
+struct Preview {
+    Bytes data{};
+    DWORD size{};
+    unsigned long long pixels{};
+    bool portrait{};
+    unsigned orientation=1;
+};
 
 // Parse markers only. Skip APP segments (which can themselves contain JPEGs),
 // reject lossless sensor streams and stop at the actual end of the scan.
@@ -14,6 +21,7 @@ static Preview inspect(Bytes start,size_t length) {
     if(length<4 || start[0]!=255 || start[1]!=216) return {};
     auto end=start+length, p=start+2;
     unsigned long long pixels=0;
+    bool portrait=false;
     bool scan=false;
     while(p<end) {
         if(scan) {
@@ -25,13 +33,14 @@ static Preview inspect(Bytes start,size_t length) {
         if(p==end) break;
         unsigned marker=*p++;
         if(scan && (!marker || (marker>=208 && marker<=215))) continue;
-        if(marker==217 && scan && pixels) return {start,DWORD(p-start),pixels};
+        if(marker==217 && scan && pixels) return {start,DWORD(p-start),pixels,portrait};
         if(end-p<2) break;
         unsigned size=p[0]*256+p[1];
         if(size<2 || end-p<size) break;
         if(marker>=192 && marker<=194) {
             if(size<11 || p[2]!=8 || pixels) break;
             pixels=(p[3]*256ULL+p[4])*(p[5]*256ULL+p[6]);
+            portrait=p[3]*256+p[4]>p[5]*256+p[6];
         }
         if(marker==218) {
             if(!pixels || size<8) break;
@@ -57,6 +66,11 @@ static Preview findPreview(Bytes data,size_t size) {
         if(t.tformat==LIBRAW_INTERNAL_THUMBNAIL_JPEG) check(t.toffset,t.tlength);
     }
     check(raw->get_internal_data_pointer()->internal_data.toffset,raw->imgdata.thumbnail.tlength);
+    const auto& sizes=raw->imgdata.sizes;
+    best.orientation=orientation::fromFlip(sizes.flip);
+    // Some cameras store a physically rotated preview in a landscape RAW.
+    if(best.orientation>=5 && sizes.width>sizes.height && best.portrait)
+        best.orientation=1;
     return best;
 }
 static bool extract(const std::wstring& path) {
@@ -72,6 +86,7 @@ static bool extract(const std::wstring& path) {
     if(!view) return false;
     auto jpeg=findPreview(static_cast<Bytes>(view.get()),size.QuadPart);
     if(!jpeg.size) return false;
+    auto edit=orientation::plan(jpeg.data,jpeg.size,jpeg.orientation);
     auto base=fs::path(path).replace_extension().wstring()+L"_extracted";
     for(unsigned i=0;i<10000;++i) {
         auto name=base+(i?L"_"+std::to_wstring(i):L"")+L".jpg";
@@ -81,8 +96,13 @@ static bool extract(const std::wstring& path) {
             return false;
         }
         Handle result(out,CloseHandle);
-        DWORD written=0;
-        if(WriteFile(out,jpeg.data,jpeg.size,&written,nullptr) && written==jpeg.size) return true;
+        auto write=[&](Bytes p,size_t length) {
+            DWORD written=0;
+            return !length || (WriteFile(out,p,DWORD(length),&written,nullptr) && written==length);
+        };
+        const size_t tail=edit.offset+edit.removed;
+        if(write(jpeg.data,edit.offset) && write(edit.replacement.data(),edit.replacement.size())
+           && write(jpeg.data+tail,jpeg.size-tail)) return true;
         FILE_DISPOSITION_INFO discard{TRUE};
         SetFileInformationByHandle(out,FileDispositionInfo,&discard,sizeof discard);
         return false;

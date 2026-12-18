@@ -11,8 +11,10 @@ def invoke(paths):
 def check(path):
     out=path.with_name(path.stem+'_extracted.jpg')
     jpeg=out.read_bytes()
-    assert jpeg in path.read_bytes()
     with Image.open(out) as im:
+        # A new or updated EXIF header may precede the unchanged compressed scan.
+        scan=jpeg[im.fp.tell():]
+        assert len(scan)>2 and scan in path.read_bytes()
         im.load()
         dims=im.size
     out.unlink()
