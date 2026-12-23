@@ -5,6 +5,7 @@
 #include <vector>
 #include <memory>
 #include <shlwapi.h>
+#include "language.h"
 
 inline constexpr GUID commandId = {0x36f53a2b,0x5228,0x4ea2,{0xb7,0x38,0xce,0x56,0x8c,0x34,0x99,0x2a}};
 using Handle = std::unique_ptr<void, decltype(&CloseHandle)>;

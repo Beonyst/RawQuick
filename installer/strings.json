@@ -1,0 +1,261 @@
+{
+  "Start": {
+    "en": "Starting",
+    "ru": "Запуск",
+    "de": "Start",
+    "fr": "Démarrage",
+    "es": "Inicio"
+  },
+  "Support": {
+    "en": "Checking AppX and Windows PowerShell",
+    "ru": "Проверка AppX и Windows PowerShell",
+    "de": "AppX und Windows PowerShell werden geprüft",
+    "fr": "Vérification d’AppX et de Windows PowerShell",
+    "es": "Comprobación de AppX y Windows PowerShell"
+  },
+  "Need64": {
+    "en": "64-bit Windows PowerShell is required.",
+    "ru": "Нужен 64-разрядный Windows PowerShell.",
+    "de": "Windows PowerShell (64 Bit) ist erforderlich.",
+    "fr": "Windows PowerShell 64 bits est requis.",
+    "es": "Se necesita Windows PowerShell de 64 bits."
+  },
+  "External": {
+    "en": "The AppX module lacks ExternalLocation support.",
+    "ru": "В модуле AppX отсутствует поддержка ExternalLocation.",
+    "de": "Das AppX-Modul unterstützt ExternalLocation nicht.",
+    "fr": "Le module AppX ne prend pas en charge ExternalLocation.",
+    "es": "El módulo AppX no admite ExternalLocation."
+  },
+  "NoService": {
+    "en": "The AppX Deployment Service (AppXSvc) is missing or disabled.",
+    "ru": "Служба развёртывания AppX (AppXSvc) отсутствует или отключена.",
+    "de": "Der AppX-Bereitstellungsdienst (AppXSvc) fehlt oder ist deaktiviert.",
+    "fr": "Le service de déploiement AppX (AppXSvc) est absent ou désactivé.",
+    "es": "El servicio de implementación de AppX (AppXSvc) no existe o está deshabilitado."
+  },
+  "Policy": {
+    "en": "Windows policy blocks trusted apps outside the Store (AllowAllTrustedApps=0). Contact your administrator.",
+    "ru": "Политика Windows запрещает установку доверенных пакетов вне Store (AllowAllTrustedApps=0). Обратитесь к администратору.",
+    "de": "Windows blockiert vertrauenswürdige Apps außerhalb des Stores (AllowAllTrustedApps=0). Wenden Sie sich an die Administration.",
+    "fr": "Windows bloque les applications approuvées hors du Store (AllowAllTrustedApps=0). Contactez votre administrateur.",
+    "es": "Windows bloquea las aplicaciones de confianza fuera de la Tienda (AllowAllTrustedApps=0). Consulte al administrador."
+  },
+  "Version": {
+    "en": "A different package version was found",
+    "ru": "Обнаружена другая версия пакета",
+    "de": "Andere Paketversion gefunden",
+    "fr": "Autre version du package détectée",
+    "es": "Se encontró otra versión del paquete"
+  },
+  "RemoveFailed": {
+    "en": "Windows did not unregister the package.",
+    "ru": "Windows не сняла регистрацию пакета.",
+    "de": "Windows konnte die Paketregistrierung nicht aufheben.",
+    "fr": "Windows n’a pas annulé l’enregistrement du package.",
+    "es": "Windows no pudo anular el registro del paquete."
+  },
+  "Action": {
+    "en": "Invalid operation.",
+    "ru": "Недопустимая операция.",
+    "de": "Ungültiger Vorgang.",
+    "fr": "Opération non valide.",
+    "es": "Operación no válida."
+  },
+  "Existing": {
+    "en": "Checking existing registration",
+    "ru": "Проверка существующей регистрации",
+    "de": "Vorhandene Registrierung wird geprüft",
+    "fr": "Vérification de l’enregistrement existant",
+    "es": "Comprobación del registro existente"
+  },
+  "NoRecord": {
+    "en": "Installation record missing. The package was left unchanged.",
+    "ru": "Отсутствует запись установки. Пакет оставлен без изменений.",
+    "de": "Installationseintrag fehlt. Das Paket bleibt unverändert.",
+    "fr": "Entrée d’installation introuvable. Le package reste inchangé.",
+    "es": "Falta el registro de instalación. El paquete no se ha modificado."
+  },
+  "Owner": {
+    "en": "Sign in with the account that installed RawQuick to uninstall it.",
+    "ru": "Для удаления войдите в ту учётную запись, из которой установили RawQuick.",
+    "de": "Melden Sie sich zum Entfernen mit dem Konto an, das RawQuick installiert hat.",
+    "fr": "Pour désinstaller RawQuick, utilisez le compte qui a effectué l’installation.",
+    "es": "Para desinstalar RawQuick, inicie sesión con la cuenta que lo instaló."
+  },
+  "Remove": {
+    "en": "Unregistering MSIX",
+    "ru": "Снятие регистрации MSIX",
+    "de": "MSIX-Registrierung wird aufgehoben",
+    "fr": "Annulation de l’enregistrement MSIX",
+    "es": "Anulación del registro MSIX"
+  },
+  "Cleanup": {
+    "en": "Removing the certificate and installation record",
+    "ru": "Удаление сертификата и записи установки",
+    "de": "Zertifikat und Installationseintrag werden entfernt",
+    "fr": "Suppression du certificat et de l’entrée d’installation",
+    "es": "Eliminación del certificado y del registro de instalación"
+  },
+  "Previous": {
+    "en": "A previous installation or its components were found. Remove it using the original account.",
+    "ru": "Обнаружена предыдущая установка или её компоненты. Удалите старую версию из учётной записи, в которой её установили.",
+    "de": "Eine frühere Installation oder Teile davon wurden gefunden. Entfernen Sie diese mit dem ursprünglichen Konto.",
+    "fr": "Une installation précédente ou certains composants ont été détectés. Désinstallez cette version avec le compte d’origine.",
+    "es": "Se encontró una instalación anterior o parte de ella. Elimínela con la cuenta que la instaló."
+  },
+  "Account": {
+    "en": "Checking the File Explorer account",
+    "ru": "Проверка учётной записи Проводника",
+    "de": "Explorer-Benutzerkonto wird geprüft",
+    "fr": "Vérification du compte de l’Explorateur",
+    "es": "Comprobación de la cuenta del Explorador"
+  },
+  "Admin": {
+    "en": "Run setup with the administrator account you use for File Explorer.",
+    "ru": "Запустите установку из учётной записи администратора, в которой будете пользоваться Проводником.",
+    "de": "Starten Sie die Installation mit dem Administratorkonto, das Sie für den Explorer verwenden.",
+    "fr": "Lancez l’installation avec le compte administrateur que vous utilisez dans l’Explorateur.",
+    "es": "Inicie la instalación con la cuenta de administrador que usa en el Explorador."
+  },
+  "Verify": {
+    "en": "Checking SHA-256 and MSIX signature",
+    "ru": "Проверка SHA-256 и подписи MSIX",
+    "de": "SHA-256 und MSIX-Signatur werden geprüft",
+    "fr": "Vérification du SHA-256 et de la signature MSIX",
+    "es": "Comprobación de SHA-256 y de la firma MSIX"
+  },
+  "Integrity": {
+    "en": "The MSIX package or certificate failed the integrity check.",
+    "ru": "Нарушена целостность MSIX или сертификата.",
+    "de": "Integritätsprüfung des MSIX-Pakets oder Zertifikats fehlgeschlagen.",
+    "fr": "Échec de la vérification d’intégrité du package MSIX ou du certificat.",
+    "es": "Error al comprobar la integridad del paquete MSIX o del certificado."
+  },
+  "Signature": {
+    "en": "The package signature or publisher certificate does not match.",
+    "ru": "Не совпадает подпись пакета или сертификат издателя.",
+    "de": "Paketsignatur oder Herausgeberzertifikat stimmt nicht überein.",
+    "fr": "La signature du package ou le certificat de l’éditeur ne correspond pas.",
+    "es": "La firma del paquete o el certificado del editor no coincide."
+  },
+  "Date": {
+    "en": "The certificate is outside its validity period. Check your computer’s date and time.",
+    "ru": "Сертификат вне срока действия. Проверьте дату и время компьютера.",
+    "de": "Das Zertifikat ist derzeit ungültig. Prüfen Sie Datum und Uhrzeit.",
+    "fr": "Le certificat est hors de sa période de validité. Vérifiez la date et l’heure.",
+    "es": "El certificado está fuera de su período de validez. Compruebe la fecha y la hora."
+  },
+  "Record": {
+    "en": "Creating installation record",
+    "ru": "Создание записи установки",
+    "de": "Installationseintrag wird erstellt",
+    "fr": "Création de l’entrée d’installation",
+    "es": "Creación del registro de instalación"
+  },
+  "Trust": {
+    "en": "Checking certificate trust",
+    "ru": "Проверка доверия сертификату",
+    "de": "Zertifikatvertrauen wird geprüft",
+    "fr": "Vérification de la confiance accordée au certificat",
+    "es": "Comprobación de la confianza del certificado"
+  },
+  "Forbidden": {
+    "en": "The certificate is missing from TrustedPeople or explicitly blocked by Windows.",
+    "ru": "Сертификат не добавлен в TrustedPeople или явно запрещён Windows.",
+    "de": "Das Zertifikat fehlt in TrustedPeople oder wurde von Windows gesperrt.",
+    "fr": "Le certificat est absent de TrustedPeople ou bloqué par Windows.",
+    "es": "El certificado no está en TrustedPeople o Windows lo ha bloqueado."
+  },
+  "Deploy": {
+    "en": "Registering MSIX (Add-AppxPackage)",
+    "ru": "Регистрация MSIX (Add-AppxPackage)",
+    "de": "MSIX-Registrierung (Add-AppxPackage)",
+    "fr": "Enregistrement MSIX (Add-AppxPackage)",
+    "es": "Registro MSIX (Add-AppxPackage)"
+  },
+  "Status": {
+    "en": "Checking installed package",
+    "ru": "Проверка установленного пакета",
+    "de": "Installiertes Paket wird geprüft",
+    "fr": "Vérification du package installé",
+    "es": "Comprobación del paquete instalado"
+  },
+  "NotInstalled": {
+    "en": "Windows did not confirm RawQuick registration.",
+    "ru": "Windows не подтвердила регистрацию RawQuick.",
+    "de": "Windows hat die Registrierung von RawQuick nicht bestätigt.",
+    "fr": "Windows n’a pas confirmé l’enregistrement de RawQuick.",
+    "es": "Windows no confirmó el registro de RawQuick."
+  },
+  "ErrorCode": {
+    "en": "Error",
+    "ru": "Ошибка",
+    "de": "Fehler",
+    "fr": "Erreur",
+    "es": "Error"
+  },
+  "Chain": {
+    "en": "Windows does not trust the MSIX signing chain.",
+    "ru": "Windows не доверяет цепочке подписи MSIX.",
+    "de": "Windows vertraut der MSIX-Signaturkette nicht.",
+    "fr": "Windows ne reconnaît pas la chaîne de confiance de la signature MSIX.",
+    "es": "Windows no confía en la cadena de firma MSIX."
+  },
+  "Blocked": {
+    "en": "Windows policy restricts installation.",
+    "ru": "Установку ограничивает политика Windows.",
+    "de": "Eine Windows-Richtlinie schränkt die Installation ein.",
+    "fr": "Une stratégie Windows limite l’installation.",
+    "es": "Una directiva de Windows restringe la instalación."
+  },
+  "Busy": {
+    "en": "Close apps using the package and try again.",
+    "ru": "Закройте приложения, использующие пакет, и повторите установку.",
+    "de": "Schließen Sie die Apps, die das Paket verwenden, und versuchen Sie es erneut.",
+    "fr": "Fermez les applications utilisant le package et réessayez.",
+    "es": "Cierre las aplicaciones que usan el paquete e inténtelo de nuevo."
+  },
+  "Conflict": {
+    "en": "Check package versions and dependencies for conflicts.",
+    "ru": "Проверьте конфликт версий пакета и зависимости.",
+    "de": "Prüfen Sie Paketversionen und Abhängigkeiten auf Konflikte.",
+    "fr": "Vérifiez les conflits de versions et les dépendances du package.",
+    "es": "Compruebe las versiones y dependencias del paquete."
+  },
+  "Access": {
+    "en": "Access denied. Check folder permissions and Windows policies.",
+    "ru": "Windows отказала в доступе. Проверьте права на папку и политики.",
+    "de": "Zugriff verweigert. Prüfen Sie Ordnerberechtigungen und Richtlinien.",
+    "fr": "Accès refusé. Vérifiez les autorisations du dossier et les stratégies Windows.",
+    "es": "Acceso denegado. Revise los permisos de la carpeta y las directivas de Windows."
+  },
+  "Rollback": {
+    "en": "Rollback was incomplete. See the log.",
+    "ru": "Откат неполный. Подробности в журнале.",
+    "de": "Änderungen wurden nur teilweise rückgängig gemacht. Siehe Protokoll.",
+    "fr": "Restauration incomplète. Consultez le journal.",
+    "es": "No se pudieron revertir todos los cambios. Consulte el registro."
+  },
+  "UseSetup": {
+    "en": "Use the setup script from the installed build.",
+    "ru": "Используйте скрипт установки из установленной сборки.",
+    "de": "Verwenden Sie das Setup-Skript der installierten Version.",
+    "fr": "Utilisez le script de la version installée.",
+    "es": "Use el script de la versión instalada."
+  },
+  "WindowsError": {
+    "en": "Windows could not complete this operation. See the log for details.",
+    "ru": "Windows не удалось завершить операцию. Подробности в журнале.",
+    "de": "Windows konnte den Vorgang nicht abschließen. Weitere Informationen finden Sie im Protokoll.",
+    "fr": "Windows n’a pas pu terminer cette opération. Consultez le journal pour plus de détails.",
+    "es": "Windows no pudo completar la operación. Consulte el registro para obtener más información."
+  },
+  "Missing": {
+    "en": "Missing file",
+    "ru": "Отсутствует файл",
+    "de": "Fehlende Datei",
+    "fr": "Fichier manquant",
+    "es": "Falta el archivo"
+  }
+}

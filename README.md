@@ -14,6 +14,16 @@ RawQuick копирует самое крупное доступное JPEG-пр
 
 По сути это «instant JPEG from RAW» для windows 11.
 
+С версии 1.0.3 мастер, политика конфиденциальности, пункт меню и сообщения RawQuick доступны на пяти языках. Язык выбирается по интерфейсу Windows. Региональные варианты используют основной язык, например французский для Канады. Для остальных языков используется английский. После смены языка Windows войдите в систему заново. Переустанавливать расширение не нужно. Деинсталлятор сохраняет язык, выбранный при установке. В диагностических журналах сохраняется исходный текст ошибок Windows.
+
+| Язык Windows | Команда Проводника |
+|---|---|
+| Английский и остальные языки | Extract JPEG from RAW |
+| Русский | Извлечь JPEG из RAW |
+| Немецкий | JPEG aus RAW extrahieren |
+| Французский | Extraire le JPEG du RAW |
+| Испанский | Extraer JPEG de RAW |
+
 ## Установка через мастер
 
 [Скачайте установщик](https://github.com/Beonyst/RawQuick/releases/latest/download/RawQuick-Setup-x64.exe) и сравните результат команды ниже с SHA‑256 в [релизе](https://github.com/Beonyst/RawQuick/releases/latest). Для установки нужны Windows 11 x64 (сборка 22000 или новее) и права администратора.
@@ -148,14 +158,16 @@ Windows 11 x64 26100, Intel Core i7-1260P, локальные временные
 
 ## Description
 
-RawQuick adds **Извлечь JPEG из RAW** (Extract JPEG from RAW) to File Explorer. It copies the largest supported JPEG preview found by LibRaw without re-encoding the compressed image. Camera settings determine the preview resolution. Processing takes place locally.
+RawQuick adds **Extract JPEG from RAW** to File Explorer. It copies the largest supported JPEG preview found by LibRaw without re-encoding the compressed image. Camera settings determine the preview resolution. Processing takes place locally.
+
+Starting with 1.0.3, the wizard, privacy notice, Explorer command and RawQuick messages follow the Windows display language. Supported languages are English, Russian, German, French and Spanish. Regional variants use the matching language. Other languages fall back to English. After changing your Windows display language, sign out and back in. The uninstaller retains the installation language. Diagnostic logs preserve the original Windows error text.
 
 Essentially, this is "instant JPEG from RAW" for Windows 11.
 
 ## Install with the wizard
 
 1. On Windows 11 x64 (build 22000 or newer), [download RawQuick-Setup-x64.exe](https://github.com/Beonyst/RawQuick/releases/latest/download/RawQuick-Setup-x64.exe). Compare `Get-FileHash .\RawQuick-Setup-x64.exe -Algorithm SHA256` with the [release notes](https://github.com/Beonyst/RawQuick/releases/latest).
-2. The wizard is in Russian and the EXE has no trusted publisher signature. Only run a build you trust. Use the same administrator account you use in Explorer. Read the [privacy notice](installer/Privacy.txt), confirm and select an empty local folder under Program Files.
+2. The EXE has no trusted publisher signature. Only run a build you trust. Use the same administrator account you use in Explorer. Read the [privacy notice](installer/Privacy-en.txt), confirm and select an empty local folder under Program Files.
 3. Registration is per user. The wizard adds the build’s self-signed certificate to the machine-wide TrustedPeople store. The sparse MSIX signature covers the package only. Keep the external executables and DLLs in a protected directory. If necessary, save your work, sign out and back in.
 4. To remove the wizard installation, use Settings → Apps → Installed apps → RawQuick. Uninstall before upgrading.
 
@@ -163,7 +175,7 @@ Starting with 1.0.1, the wizard saves diagnostics in `%LOCALAPPDATA%\RawQuick\Lo
 
 ## Usage
 
-Select one or more CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2 or PEF files. Right-click and choose **Извлечь JPEG из RAW**. Mixing other file types hides the command. The source folder must be writable.
+Select one or more CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2 or PEF files. Right-click and choose **Extract JPEG from RAW**. Mixing other file types hides the command. The source folder must be writable.
 
 ```text
 DSC_0421.NEF  →  DSC_0421_extracted.jpg

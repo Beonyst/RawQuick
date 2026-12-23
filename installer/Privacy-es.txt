@@ -1,0 +1,25 @@
+Política de privacidad de RawQuick 1.0.3
+
+Procesamiento de fotografías
+
+Al seleccionar «Extraer JPEG de RAW», el Explorador de archivos envía a RawQuick las rutas de los archivos seleccionados. RawQuick los lee localmente y guarda los JPEG integrados junto a los originales. No sobrescribe las fotos existentes.
+
+Los JPEG pueden conservar metadatos de la cámara, como la fecha y las coordenadas GPS. Revise estos datos antes de publicar las fotos.
+
+Datos y red
+
+RawQuick no guarda el historial de procesamiento, no recopila estadísticas de uso ni envía fotos, metadatos o nombres de archivo al desarrollador. No necesita cuenta ni conexión a Internet.
+
+Las carpetas de red y en la nube dependen de la configuración de Windows y de su servicio de sincronización. Este servicio puede descargar los RAW o subir los nuevos JPEG.
+
+Cambios en Windows
+
+El instalador copia la aplicación en la carpeta elegida, registra el comando para el usuario actual y guarda su identificador de seguridad para la desinstalación. Para registrar el paquete MSIX, añade el certificado RawQuick Local al almacén TrustedPeople del equipo. Todas las cuentas del equipo confiarán en este certificado.
+
+Diagnóstico local
+
+El instalador guarda los registros en %LOCALAPPDATA%\RawQuick\Logs y el registro de Inno Setup en %TEMP%. Pueden incluir rutas, nombres de usuario, identificadores del sistema, versiones, datos del certificado, directivas y eventos de AppX. Se conservan tras revertir los cambios o desinstalar el programa. Puede eliminarlos manualmente. Revise su contenido antes de compartirlos.
+
+Desinstalación
+
+Abra «Configuración → Aplicaciones → Aplicaciones instaladas» para desinstalar RawQuick. Se anula el registro del paquete y se eliminan los archivos de la aplicación, el certificado y el identificador guardado. Se conservan las fotos y los JPEG extraídos.

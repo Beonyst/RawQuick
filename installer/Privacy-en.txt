@@ -1,0 +1,25 @@
+RawQuick 1.0.3 privacy policy
+
+Photo processing
+
+When you select “Extract JPEG from RAW”, File Explorer gives RawQuick the paths of the selected files. RawQuick reads them locally and saves embedded JPEGs next to the originals. Existing photos are never overwritten.
+
+JPEGs may contain camera metadata, including the date and GPS coordinates. Check this information before sharing photos.
+
+Data and network access
+
+RawQuick keeps no processing history, collects no usage statistics and sends no photos, metadata or file names to the developer. It requires no account or internet connection.
+
+Windows and your sync service control network and cloud folders. Your provider may download RAWs or upload newly created JPEGs.
+
+Changes to Windows
+
+Setup copies the application to the selected folder, registers the command for the current user and stores that account’s security identifier for removal. To register MSIX, it adds the RawQuick Local certificate to the computer’s Trusted People store. All accounts on the computer trust this certificate.
+
+Local diagnostics
+
+Setup saves logs in %LOCALAPPDATA%\RawQuick\Logs and an Inno Setup log in %TEMP%. These may include paths, user names, system identifiers, versions, certificate details, policies and AppX events. Logs remain after rollback or removal for troubleshooting. You can delete them manually. Review them before sharing.
+
+Removal
+
+To remove RawQuick, open Settings → Apps → Installed apps. Uninstalling removes the registration, application files, certificate and account identifier record. Your photos and extracted JPEGs remain in place.

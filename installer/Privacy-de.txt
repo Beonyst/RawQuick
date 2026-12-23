@@ -1,0 +1,25 @@
+Datenschutzrichtlinie für RawQuick 1.0.3
+
+Verarbeitung von Fotos
+
+Wenn Sie „JPEG aus RAW extrahieren“ wählen, übergibt der Explorer die Pfade der ausgewählten Dateien an RawQuick. Das Programm liest sie lokal und speichert die eingebetteten JPEGs neben den Originalen. Vorhandene Fotos werden nicht überschrieben.
+
+JPEGs können Kameradaten wie Aufnahmedatum und GPS-Koordinaten enthalten. Prüfen Sie diese vor der Veröffentlichung.
+
+Daten und Netzwerk
+
+RawQuick speichert keinen Bearbeitungsverlauf, erfasst keine Nutzungsstatistiken und sendet weder Fotos noch Metadaten oder Dateinamen an den Entwickler. Sie benötigen kein Konto und keine Internetverbindung.
+
+Für Netzwerk- und Cloudordner gelten die Einstellungen von Windows und Ihrem Synchronisierungsdienst. Dieser kann RAW-Dateien herunterladen oder neue JPEGs hochladen.
+
+Änderungen an Windows
+
+Das Installationsprogramm kopiert die Anwendung in den gewählten Ordner, registriert den Befehl für den aktuellen Benutzer und speichert dessen Sicherheitskennung für die Deinstallation. Für die MSIX-Registrierung fügt es das Zertifikat RawQuick Local dem Zertifikatspeicher „Vertrauenswürdige Personen“ des Computers hinzu. Das Vertrauen gilt für alle Benutzerkonten.
+
+Lokale Diagnose
+
+Protokolle liegen in %LOCALAPPDATA%\RawQuick\Logs und das Inno Setup-Protokoll in %TEMP%. Sie können Pfade, Benutzernamen, Systemkennungen, Versionen, Zertifikatsdaten, Richtlinien und AppX-Ereignisse enthalten. Nach Abbruch oder Deinstallation bleiben die Protokolle zur Diagnose erhalten. Sie können sie manuell löschen. Prüfen Sie den Inhalt vor der Weitergabe.
+
+Deinstallation
+
+Öffnen Sie „Einstellungen → Apps → Installierte Apps“, um RawQuick zu entfernen. Die Deinstallation entfernt die Registrierung, die Programmdateien, das Zertifikat und die gespeicherte Benutzerkennung. Ihre Fotos und extrahierten JPEGs bleiben erhalten.

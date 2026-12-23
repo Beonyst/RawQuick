@@ -1,12 +1,12 @@
 [Setup]
 AppId=RawQuick.Extract
 AppName=RawQuick
-AppVersion=1.0.2
+AppVersion=1.0.3
 AppPublisher=RawQuick
-VersionInfoVersion=1.0.2.0
+VersionInfoVersion=1.0.3.0
 SetupLogging=yes
 UninstallLogging=yes
-VersionInfoDescription=RawQuick — извлечение JPEG из RAW
+VersionInfoDescription=RawQuick
 DefaultDirName={autopf}\RawQuick
 DisableDirPage=no
 DisableProgramGroupPage=yes
@@ -19,12 +19,14 @@ ArchitecturesInstallIn64BitMode=x64os
 MinVersion=10.0.22000
 WizardStyle=modern
 WizardSizePercent=112
-LicenseFile=Privacy.txt
+LanguageDetectionMethod=uilanguage
+ShowLanguageDialog=no
+UsePreviousLanguage=no
 OutputDir=..
 OutputBaseFilename=RawQuick-Setup-x64
 Compression=lzma2/max
 SolidCompression=yes
-UninstallDisplayName=RawQuick — извлечение JPEG из RAW
+UninstallDisplayName=RawQuick
 UninstallFilesDir={app}\Uninstall
 AllowUNCPath=no
 AllowRootDirectory=no
@@ -32,19 +34,13 @@ ChangesAssociations=yes
 CloseApplications=no
 SetupMutex=RawQuickSetup
 [Languages]
-Name: russian; MessagesFile: "compiler:Languages\Russian.isl"
+Name: en; MessagesFile: "compiler:Default.isl"; LicenseFile: "Privacy-en.txt"
+Name: ru; MessagesFile: "compiler:Languages\Russian.isl"; LicenseFile: "Privacy.txt"
+Name: de; MessagesFile: "compiler:Languages\German.isl"; LicenseFile: "Privacy-de.txt"
+Name: fr; MessagesFile: "compiler:Languages\French.isl"; LicenseFile: "Privacy-fr.txt"
+Name: es; MessagesFile: "compiler:Languages\Spanish.isl"; LicenseFile: "Privacy-es.txt"
 
-[Messages]
-WizardLicense=Политика конфиденциальности
-LicenseLabel=Извлечение JPEG из RAW в Проводнике Windows 11
-LicenseLabel3=Ознакомьтесь с политикой конфиденциальности и изменениями в Windows. Чтобы продолжить, подтвердите согласие.
-LicenseAccepted=Я &принимаю политику и разрешаю указанные изменения в Windows
-LicenseNotAccepted=Я &не принимаю условия
-SelectDirBrowseLabel=Выберите отдельную локальную папку и нажмите «Установить».
-FinishedHeadingLabel=RawQuick установлен
-FinishedLabelNoIcons=Выделите один или несколько RAW-файлов в Проводнике, нажмите правую кнопку мыши и выберите «Извлечь JPEG из RAW».%n%nJPEG появятся рядом с оригиналами. Если команда ещё не видна, выйдите из сеанса Windows и войдите снова.
-FinishedLabel=В контекстном меню RAW-файлов выберите «Извлечь JPEG из RAW». Если команда ещё не видна, выйдите из сеанса Windows и войдите снова.
-StatusRunProgram=Регистрация команды Проводника…
+#include "messages.iss"
 
 [Files]
 Source: "..\dist\RawWorker.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -58,7 +54,11 @@ Source: "..\dist\Small.png"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\dist\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\dist\LICENSE.LGPL"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\dist\COPYRIGHT"; DestDir: "{app}"; Flags: ignoreversion
-Source: "Privacy.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "Privacy-en.txt"; DestDir: "{app}"; DestName: "Privacy.txt"; Languages: en; Flags: ignoreversion
+Source: "Privacy.txt"; DestDir: "{app}"; DestName: "Privacy.txt"; Languages: ru; Flags: ignoreversion
+Source: "Privacy-de.txt"; DestDir: "{app}"; DestName: "Privacy.txt"; Languages: de; Flags: ignoreversion
+Source: "Privacy-fr.txt"; DestDir: "{app}"; DestName: "Privacy.txt"; Languages: fr; Flags: ignoreversion
+Source: "Privacy-es.txt"; DestDir: "{app}"; DestName: "Privacy.txt"; Languages: es; Flags: ignoreversion
 Source: "..\dist\RawQuick.cer"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\dist\RawQuick.msix"; DestDir: "{app}"; Flags: ignoreversion
 
@@ -79,8 +79,8 @@ begin
   if DiagnosticLog = '' then begin
     Dir := ExpandConstant('{localappdata}\RawQuick\Logs');
     if not ForceDirectories(Dir) then Dir := ExpandConstant('{%TEMP}');
-    DiagnosticLog := Dir + '\RawQuick-1.0.2-' + GetDateTimeString('yyyymmdd-hhnnss-zzz', '-', '-') + '.log';
-    if not SaveStringToFile(DiagnosticLog, UTF8Encode(#$FEFF + 'RawQuick 1.0.2' + #13#10), False) then
+    DiagnosticLog := Dir + '\RawQuick-1.0.3-' + GetDateTimeString('yyyymmdd-hhnnss-zzz', '-', '-') + '.log';
+    if not SaveStringToFile(DiagnosticLog, UTF8Encode(#$FEFF + 'RawQuick 1.0.3' + #13#10), False) then
       DiagnosticLog := ExpandConstant('{log}');
   end;
   if DiagnosticLog <> ExpandConstant('{log}') then
@@ -96,14 +96,15 @@ var
   Lines: TArrayOfString;
   Code, I: Integer;
 begin
-  RecordLine('Start ' + Action + ' | Inno Setup: ' + ExpandConstant('{log}'));
-  Result := 'Не удалось подготовить сценарий регистрации.';
+  RecordLine('Language=' + ActiveLanguage + ' | Start ' + Action + ' | Inno Setup: ' + ExpandConstant('{log}'));
+  Result := CustomMessage('ScriptFailed');
   Script := ExpandConstant('{tmp}\RawQuick-Registration.ps1');
   ErrorPath := ExpandConstant('{tmp}\RawQuick-Problem.txt');
   DeleteFile(ErrorPath);
   try
     if not SaveStringToFile(Script, UTF8Encode(#$FEFF + Registration), False) then Exit;
-    if not SetVar('RawQuickAction', Action) or
+    if not SetVar('RawQuickLanguage', ActiveLanguage) or
+       not SetVar('RawQuickAction', Action) or
        not SetVar('RawQuickLog', DiagnosticLog) or
        not SetVar('PSModulePath', ExpandConstant('{sys}\WindowsPowerShell\v1.0\Modules')) or
        not SetVar('RawQuickDir', ExpandConstant('{app}')) or
@@ -119,14 +120,13 @@ begin
         if LoadStringsFromFile(ErrorPath, Lines) then
           for I := 0 to GetArrayLength(Lines)-1 do
             Result := Result + Lines[I] + #13#10;
-        if Result = '' then Result := 'Windows PowerShell завершился с кодом ' + IntToStr(Code) +
-          '. Проверьте доступность PowerShell и ограничения запуска сценариев.';
+        if Result = '' then Result := FmtMessage(CustomMessage('ShellFailed'), [IntToStr(Code)]);
       end;
     end;
   finally
     if Result <> '' then begin
       RecordLine('Failure: ' + Result);
-      Result := Result + #13#10 + 'Журнал: ' + DiagnosticLog;
+      Result := Result + #13#10 + CustomMessage('LogPath') + ': ' + DiagnosticLog;
     end;
     DeleteFile(Script);
     DeleteFile(ErrorPath);
@@ -151,7 +151,7 @@ begin
   Dest := AddBackslash(StageDir) + Name;
   ExtractTemporaryFile(Name);
   if not CopyFile(ExpandConstant('{tmp}\') + Name, Dest, True) then
-    RaiseException('Не удалось скопировать ' + Dest + '. ' + SysErrorMessage(DLLGetLastError));
+    RaiseException(FmtMessage(CustomMessage('CopyFailed'), [Dest]) + ' ' + SysErrorMessage(DLLGetLastError));
   Index := GetArrayLength(Staged);
   SetArrayLength(Staged, Index+1);
   Staged[Index] := Dest;
@@ -181,7 +181,7 @@ begin
     try
       repeat
         if (Item.Name <> '.') and (Item.Name <> '..') then begin
-          Result := 'Выберите пустую папку. Если RawQuick уже установлен, сначала удалите его через «Установленные приложения».';
+          Result := CustomMessage('EmptyFolder');
           RecordLine(Result);
           Exit;
         end;
@@ -195,8 +195,8 @@ begin
   StageDir := ExpandConstant('{app}');
   CreatedDir := not DirExists(StageDir);
   try
-    if not ForceDirectories(StageDir) then RaiseException('Нет доступа к папке ' + StageDir);
-    WizardForm.PreparingLabel.Caption := 'Проверка файлов и регистрация команды в Проводнике…';
+    if not ForceDirectories(StageDir) then RaiseException(FmtMessage(CustomMessage('FolderDenied'), [StageDir]));
+    WizardForm.PreparingLabel.Caption := CustomMessage('Preparing');
     StageFile('RawWorker.exe');
     StageFile('RawCommand.dll');
     StageFile('libraw.dll');
@@ -208,13 +208,12 @@ begin
     StageFile('LICENSE');
     StageFile('LICENSE.LGPL');
     StageFile('COPYRIGHT');
-    StageFile('Privacy.txt');
     StageFile('RawQuick.cer');
     StageFile('RawQuick.msix');
     Result := RunRegistration('Install');
     Registered := Result = '';
   except
-    Result := GetExceptionMessage + #13#10 + 'Журнал: ' + DiagnosticLog;
+    Result := GetExceptionMessage + #13#10 + CustomMessage('LogPath') + ': ' + DiagnosticLog;
     RecordLine(Result);
   end;
   if not Registered then UndoStaging;

@@ -87,7 +87,7 @@ struct Command final : Object<IExplorerCommand> {
     HRESULT STDMETHODCALLTYPE GetTitle(IShellItemArray* a,PWSTR* p) override {
         if(!p) return E_POINTER;
         *p=nullptr;
-        return selection(a)==S_OK ? SHStrDupW(L"Извлечь JPEG из RAW",p) : E_FAIL;
+        return selection(a)==S_OK ? SHStrDupW(ui::current().command,p) : E_FAIL;
     }
     HRESULT STDMETHODCALLTYPE GetState(IShellItemArray* a,BOOL,EXPCMDSTATE* s) override {
         if(!s) return E_POINTER;

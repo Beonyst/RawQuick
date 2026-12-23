@@ -140,12 +140,13 @@ int wmain(int argc,wchar_t** argv) try {
     }
     auto errors=std::count(failed.begin(),failed.end(),1);
     if(errors && shell) {
-        auto msg=L"Пропущено файлов: "+std::to_wstring(errors)+L" из "+std::to_wstring(files.size())+
-            L". Нет доступного JPEG, ошибка чтения или записи.\n";
+        const auto text=ui::current();
+        auto msg=text.skipped+std::to_wstring(errors)+text.of+std::to_wstring(files.size())+
+            L"\n"+text.reason+L"\n";
         int shown=0;
         for(size_t i=0;i<files.size() && shown<8;++i)
             if(failed[i]) {msg+=L"\n"+fs::path(files[i]).filename().wstring();++shown;}
-        MessageBoxW(nullptr,msg.c_str(),L"Извлечь JPEG из RAW",MB_OK|MB_ICONWARNING);
+        MessageBoxW(nullptr,msg.c_str(),text.command,MB_OK|MB_ICONWARNING);
     }
     return errors ? 1:0;
 } catch(...) {return 2;}
