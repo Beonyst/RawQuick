@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/Beonyst/RawQuick)](https://github.com/Beonyst/RawQuick/releases/latest)
 [![Windows x64](https://github.com/Beonyst/RawQuick/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/Beonyst/RawQuick/actions/workflows/windows.yml)
-[![License](https://img.shields.io/github/license/Beonyst/RawQuick)](LICENSE.md)
+[![License](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE.md)
 
 <a id="russian"></a>
 
@@ -136,7 +136,7 @@ Windows 11 x64 26100, Intel Core i7-1260P, локальные временные
 
 ## Лицензия
 
-Код RawQuick распространяется по [MIT](LICENSE.md#russian) «как есть», без гарантий. У LibRaw и компонентов Microsoft собственные лицензии. [Участие в проекте](CONTRIBUTING.md) · [Правила общения](CODE_OF_CONDUCT.md) · [Сообщить об уязвимости](SECURITY.md).
+Код RawQuick распространяется по [MITNC-1.0](LICENSE.md#russian) «как есть», без гарантий. У LibRaw и компонентов Microsoft собственные лицензии. [Участие в проекте](CONTRIBUTING.md) · [Правила общения](CODE_OF_CONDUCT.md) · [Сообщить об уязвимости](SECURITY.md).
 
 ---
 
@@ -255,6 +255,6 @@ Microsoft documentation — [IExplorerCommand and the modern context menu](https
 
 ## License
 
-RawQuick is provided as is under [MIT](LICENSE.md). [LibRaw 0.22.3](https://www.libraw.org/data/LibRaw-0.22.3-Win64.zip) is dynamically linked under LGPL 2.1. The distribution includes LICENSE.LGPL, COPYRIGHT and Microsoft VC++ runtime libraries under their respective terms.
+RawQuick is provided as is under [MITNC-1.0](LICENSE.md). [LibRaw 0.22.3](https://www.libraw.org/data/LibRaw-0.22.3-Win64.zip) is dynamically linked under LGPL 2.1. The distribution includes LICENSE.LGPL, COPYRIGHT and Microsoft VC++ runtime libraries under their respective terms.
 
 [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Private vulnerability reports](SECURITY.md)
